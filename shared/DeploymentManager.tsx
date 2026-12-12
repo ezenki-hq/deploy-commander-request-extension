@@ -116,7 +116,7 @@ export function DeploymentManager({ wire, managerId, approval }: {
     setBusy(true);
     setMessage("");
     try {
-      const run = await startLifecycleRun(wire, action, managerId, approval, import.meta.env.VITE_SENDER_IMAGE || undefined);
+      const run = await startLifecycleRun(wire, action, managerId, approval);
       acceptedRunRef.current = run.id;
       settledRunRef.current = "";
       setAcceptedRunId(run.id);

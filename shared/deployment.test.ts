@@ -46,13 +46,12 @@ describe("HTTP Sender deployment payload", () => {
     expect(JSON.stringify(metadata)).not.toContain("password-value");
   });
 
-  it("brackets an IPv6 Commander host and supports an image override", () => {
+  it("brackets an IPv6 Commander host and keeps the predefined service image", () => {
     const metadata = buildDeploymentMetadata({
       managerId: "manager-uuid",
       approval: { ...approval, manager_api: { host: "2001:db8::1", port: 6080, tls: true } },
-      backendImage: "registry.example/sender:v2",
     });
-    expect(metadata.services?.sender?.image).toBe("registry.example/sender:v2");
+    expect(metadata.services?.sender?.image).toBe(BACKEND_IMAGE);
     expect(metadata.services?.sender?.environment?.COMMANDER_API).toBe("https://[2001:db8::1]:6080/api/v1");
   });
 

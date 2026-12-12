@@ -2,7 +2,7 @@ import type { RunnerMetadata } from "@ezenki/deploy-commander-manager-sdk-core";
 import { STATUS_DONE } from "@ezenki/deploy-commander-installer-interface";
 
 export const RUNNER_IMAGE = "ezenki/deploy-commander-runner:latest";
-export const BACKEND_IMAGE = "ezenki/http-sender-manager:latest";
+export const BACKEND_IMAGE = "ezenki/deploy-commander-request-extension:latest";
 
 export type LifecycleAction = "setup" | "update" | "teardown";
 
@@ -32,7 +32,6 @@ export interface DeploymentOptions {
   action: LifecycleAction;
   managerId: string;
   approval?: CommanderApproval;
-  backendImage?: string;
 }
 
 export function buildDeploymentMetadata(
@@ -55,7 +54,7 @@ export function buildDeploymentMetadata(
     values_version: 1,
     services: {
       sender: {
-        image: options.backendImage || BACKEND_IMAGE,
+        image: BACKEND_IMAGE,
         aliases: [alias],
         connections: [{ type: "Platform", data: { network: approval.platform_connection.data.network } }],
         environment: {

@@ -8,10 +8,9 @@ export async function startLifecycleRun(
   action: "setup" | "update" | "teardown",
   managerId: string,
   approval?: DeploymentOptions["approval"],
-  backendImage?: string,
 ) {
   const core = createCoreActions(wire);
-  return core.startRun(buildRun({ action, managerId, approval, backendImage }));
+  return core.startRun(buildRun({ action, managerId, approval }));
 }
 
 export async function deleteSenderConnection(wire: Wire, connectionId: string): Promise<void> {

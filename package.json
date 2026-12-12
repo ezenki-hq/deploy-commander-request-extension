@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "build": "vite build && node scripts/embed-assets.mjs",
+    "build:installer": "vite build --mode installer",
+    "build:manager": "vite build --mode manager",
+    "build": "npm run build:installer && npm run build:manager",
     "test": "vitest run",
     "publish:installer": "deploy-commander publish"
   },
