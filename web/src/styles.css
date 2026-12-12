@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@ezenki/deploy-commander-manager-sdk-react/styles.css";
+
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f5f7fb; color: #182230; }
+button, input, select { font: inherit; }

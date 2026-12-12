@@ -1,0 +1,6 @@
+{
+  "name": "http-sender-installer",
+  "kind": "installer",
+  "description": "Install and manage the HTTP Sender extension",
+  "buildDirectory": "dist"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "http-sender-manager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build && node scripts/embed-assets.mjs",
+    "test": "vitest run",
+    "publish:installer": "deploy-commander publish"
+  },
+  "dependencies": {
+    "@ezenki/deploy-commander-connection-block-react": "^0.2.0",
+    "@ezenki/deploy-commander-installer-interface": "^0.9.0",
+    "@ezenki/deploy-commander-manager-sdk-core": "^1.1.0",
+    "@ezenki/deploy-commander-manager-sdk-react": "^1.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "tar": "^8.1.8"
+  }
+}
