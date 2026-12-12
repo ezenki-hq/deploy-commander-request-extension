@@ -1,14 +1,28 @@
-#!/usr/bin/env sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 
-VERSION=${VERSION:-latest}
-BACKEND_IMAGE=${BACKEND_IMAGE:-ezenki/http-sender-manager}
-INSTALLER_IMAGE=${INSTALLER_IMAGE:-ezenki/http-sender-installer}
+IMAGE="ezenki/deploy-commander-request-extension:latest"
+PLATFORMS="linux/amd64,linux/arm64"
+ARCHIVE="dist/images/deploy-commander-request-extension.oci.tar"
 
-docker build -f Dockerfile --build-arg "SENDER_IMAGE=$BACKEND_IMAGE:$VERSION" -t "$BACKEND_IMAGE:$VERSION" .
-docker build -f installer/Dockerfile --build-arg "SENDER_IMAGE=$BACKEND_IMAGE:$VERSION" -t "$INSTALLER_IMAGE:$VERSION" .
-
-if [ "${PUBLISH:-0}" = "1" ]; then
-	docker push "$BACKEND_IMAGE:$VERSION"
-	docker push "$INSTALLER_IMAGE:$VERSION"
-fi
+case "${PUBLISH:-0}" in
+  1)
+    docker buildx build --platform "$PLATFORMS" --tag "$IMAGE" --push .
+    ;;
+  0)
+    mkdir -p "$(dirname "$ARCHIVE")"
+    if ! docker buildx build \
+      --platform "$PLATFORMS" \
+      --tag "$IMAGE" \
+      --output "type=oci,name=$IMAGE,dest=$ARCHIVE" \
+      .; then
+      echo "Local multi-platform export requires a selected Buildx builder with OCI exporter support." >&2
+      exit 1
+    fi
+    printf 'Wrote multi-platform OCI archive: %s\n' "$ARCHIVE"
+    ;;
+  *)
+    echo "PUBLISH must be 0 (local OCI archive) or 1 (push image index)." >&2
+    exit 2
+    ;;
+esac

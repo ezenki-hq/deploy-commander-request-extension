@@ -38,7 +38,12 @@ describe("shared deployment run dispatch", () => {
       expect((calls[0] as { payload: Record<string, unknown> }).payload).not.toHaveProperty("metadata");
     } else {
       expect((calls[0] as { payload: Record<string, unknown> }).payload.metadata).toMatchObject({
-        services: { sender: { environment: { MANAGER_ID: "sender-manager" } } },
+        services: {
+          sender: {
+            image: "ezenki/deploy-commander-request-extension:latest",
+            environment: { MANAGER_ID: "sender-manager" },
+          },
+        },
       });
     }
   });

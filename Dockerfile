@@ -1,21 +1,19 @@
-FROM node:22-alpine AS web-build
+FROM --platform=$BUILDPLATFORM node:22-alpine AS web-build
 WORKDIR /src
-ARG SENDER_IMAGE=ezenki/http-sender-manager:latest
-ENV VITE_SENDER_IMAGE=$SENDER_IMAGE
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run check && npm run build
+RUN npm run build:manager
 
-FROM golang:1.23-alpine AS backend-build
+FROM --platform=$BUILDPLATFORM golang:1.23-alpine AS backend-build
+ARG TARGETOS
+ARG TARGETARCH
 WORKDIR /src
-ARG SENDER_IMAGE=ezenki/http-sender-manager:latest
-ENV VITE_SENDER_IMAGE=$SENDER_IMAGE
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-COPY --from=web-build /src/dist ./web/dist
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/http-sender ./cmd/http-sender
+COPY --from=web-build /src/web/dist ./web/dist
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/http-sender ./cmd/http-sender
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=backend-build --chown=nonroot:nonroot /out/http-sender /http-sender
